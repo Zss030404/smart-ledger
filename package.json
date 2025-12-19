@@ -1,0 +1,57 @@
+{
+  "name": "my_ledger",
+  "private": true,
+  "version": "0.0.0",
+  "main": "electron/main.js",
+  "description": "一个基于 Electron 的智能账本应用",
+  "author": "Your Name",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "concurrently -k \"cross-env BROWSER=none npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "lucide-react": "^0.555.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.22",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.16",
+    "vite": "^7.2.4",
+    "wait-on": "^9.0.3"
+  },
+"build": {
+    "appId": "com.yourname.myledger.new",
+    "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,                     
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "我的智能账本"
+    }
+  }
+}
